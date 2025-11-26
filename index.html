@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كورس علم الوراثة - Genetics Course</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #1abc9c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .video-section {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .lectures-list {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .video-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+        
+        .video-placeholder {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            height: 315px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .video-info {
+            padding: 1.5rem;
+        }
+        
+        .video-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .video-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .lectures-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.3rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .lecture-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .lecture-item:hover {
+            background: #f5f7fa;
+        }
+        
+        .lecture-item.active {
+            background: var(--light-color);
+            border-right: 4px solid var(--accent-color);
+        }
+        
+        .lecture-content {
+            flex: 1;
+        }
+        
+        .lecture-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .lecture-duration {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .notes-indicator {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-right: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .notes-indicator.has-notes {
+            opacity: 1;
+        }
+        
+        .notes-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .notes-container {
+            margin-top: 1rem;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            font-size: 1rem;
+            line-height: 1.5;
+            transition: border-color 0.3s ease;
+        }
+        
+        textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+        
+        .notes-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        button {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #16a085;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+            transform: translateY(-2px);
+        }
+        
+        .saved-indicator {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: normal;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .saved-indicator.show {
+            opacity: 1;
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .progress-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .lecture-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .notes-indicator {
+                align-self: flex-end;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>كورس علم الوراثة</h1>
+            <p class="subtitle">افهم أساسيات علم الوراثة وتطبيقاته في الحياة اليومية</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <section class="video-section">
+                <div class="video-container">
+                    <div class="video-placeholder" id="videoPlayer">
+                        <i class="fas fa-play-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>سيتم عرض الفيديو هنا</p>
+                        <p>اختر محاضرة من القائمة</p>
+                    </div>
+                    <div class="video-info">
+                        <h2 class="video-title" id="currentLectureTitle">اختر محاضرة من القائمة</h2>
+                        <p class="video-description" id="currentLectureDesc">سيتم عرض وصف المحاضرة هنا عند اختيارها</p>
+                    </div>
+                </div>
+                
+                <div class="notes-section">
+                    <h2 class="section-title">
+                        ملاحظات المحاضرة
+                        <span class="saved-indicator" id="savedIndicator"><i class="fas fa-check"></i> تم الحفظ</span>
+                    </h2>
+                    <div class="notes-container">
+                        <textarea id="notesTextarea" placeholder="اكتب ملاحظاتك لهذه المحاضرة هنا..."></textarea>
+                        <div class="notes-actions">
+                            <button class="btn-secondary" id="clearNotesBtn">
+                                <i class="fas fa-trash"></i> مسح الملاحظات
+                            </button>
+                            <button class="btn-primary" id="saveNotesBtn">
+                                <i class="fas fa-save"></i> حفظ الملاحظات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-section">
+                    <h2 class="section-title">تقدمك في الكورس</h2>
+                    <p>عدد المحاضرات التي حفظت لها ملاحظات: <span id="completedLectures">0</span> من <span id="totalLectures">3</span></p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="lectures-list">
+                <div class="lectures-header">قائمة المحاضرات</div>
+                <div class="lecture-item active" data-video="https://www.youtube.com/embed/4pPClfp92l0" data-title="المحاضرة الأولى: مقدمة في علم الوراثة" data-desc="في هذه المحاضرة، سنتعرف على أساسيات علم الوراثة، تاريخه، وأهميته في حياتنا اليومية. سنناقش المفاهيم الأساسية مثل الجينات، الكروموسومات، والحمض النووي DNA.">
+                    <div class="lecture-content">
+                        <div class="lecture-title">المحاضرة الأولى: مقدمة في علم الوراثة</div>
+                        <div class="lecture-duration">مدة المحاضرة: 45 دقيقة</div>
+                    </div>
+                    <i class="fas fa-sticky-note notes-indicator" id="notesIndicator1"></i>
+                </div>
+                <div class="lecture-item" data-video="https://www.youtube.com/embed/LaBpXId4KC0" data-title="المحاضرة الثانية: هيكل الجينوم البشري" data-desc="تغطي هذه المحاضرة التركيب التفصيلي للجينوم البشري، بما في ذلك تنظيم الحمض النووي، أنواع الجينات، والفرق بين الجينات والكروموسومات.">
+                    <div class="lecture-content">
+                        <div class="lecture-title">المحاضرة الثانية: هيكل الجينوم البشري</div>
+                        <div class="lecture-duration">مدة المحاضرة: 50 دقيقة</div>
+                    </div>
+                    <i class="fas fa-sticky-note notes-indicator" id="notesIndicator2"></i>
+                </div>
+                <div class="lecture-item" data-video="https://www.youtube.com/embed/yqnHQ358LGM" data-title="المحاضرة الثالثة: تضاعف الحمض النووي - الجزء الأول" data-desc="في هذه المحاضرة، سنستكشف عملية تضاعف الحمض النووي DNA، الخطوات الرئيسية للتضاعف، والإنزيمات المشاركة في هذه العملية الحيوية.">
+                    <div class="lecture-content">
+                        <div class="lecture-title">المحاضرة الثالثة: تضاعف الحمض النووي - الجزء الأول</div>
+                        <div class="lecture-duration">مدة المحاضرة: 55 دقيقة</div>
+                    </div>
+                    <i class="fas fa-sticky-note notes-indicator" id="notesIndicator3"></i>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 كورس علم الوراثة - جميع الحقوق محفوظة</p>
+            <p>مصمم لطلاب العلوم البيولوجية والطبية</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const lectureItems = document.querySelectorAll('.lecture-item');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const currentLectureTitle = document.getElementById('currentLectureTitle');
+            const currentLectureDesc = document.getElementById('currentLectureDesc');
+            const notesTextarea = document.getElementById('notesTextarea');
+            const saveNotesBtn = document.getElementById('saveNotesBtn');
+            const clearNotesBtn = document.getElementById('clearNotesBtn');
+            const savedIndicator = document.getElementById('savedIndicator');
+            const completedLectures = document.getElementById('completedLectures');
+            const totalLectures = document.getElementById('totalLectures');
+            const progressFill = document.getElementById('progressFill');
+            
+            // مؤشرات الملاحظات لكل محاضرة
+            const notesIndicators = {
+                'lecture1': document.getElementById('notesIndicator1'),
+                'lecture2': document.getElementById('notesIndicator2'),
+                'lecture3': document.getElementById('notesIndicator3')
+            };
+            
+            let currentLectureId = null;
+            let notes = {};
+            
+            // تحميل الملاحظات المحفوظة من localStorage
+            function loadNotes() {
+                const savedNotes = localStorage.getItem('geneticsCourseNotes');
+                if (savedNotes) {
+                    notes = JSON.parse(savedNotes);
+                    updateNotesIndicators();
+                    updateProgress();
+                }
+            }
+            
+            // حفظ الملاحظات في localStorage
+            function saveNotes() {
+                localStorage.setItem('geneticsCourseNotes', JSON.stringify(notes));
+                updateNotesIndicators();
+                updateProgress();
+            }
+            
+            // تحديث مؤشرات الملاحظات
+            function updateNotesIndicators() {
+                for (const lectureId in notesIndicators) {
+                    if (notes[lectureId] && notes[lectureId].trim() !== '') {
+                        notesIndicators[lectureId].classList.add('has-notes');
+                    } else {
+                        notesIndicators[lectureId].classList.remove('has-notes');
+                    }
+                }
+            }
+            
+            // تحديث شريط التقدم
+            function updateProgress() {
+                let count = 0;
+                for (const lectureId in notesIndicators) {
+                    if (notes[lectureId] && notes[lectureId].trim() !== '') {
+                        count++;
+                    }
+                }
+                
+                completedLectures.textContent = count;
+                totalLectures.textContent = Object.keys(notesIndicators).length;
+                
+                const progressPercentage = (count / Object.keys(notesIndicators).length) * 100;
+                progressFill.style.width = `${progressPercentage}%`;
+            }
+            
+            // إظهار مؤشر الحفظ مؤقتًا
+            function showSavedIndicator() {
+                savedIndicator.classList.add('show');
+                setTimeout(() => {
+                    savedIndicator.classList.remove('show');
+                }, 2000);
+            }
+            
+            // عند النقر على محاضرة
+            lectureItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // إزالة النشاط من جميع العناصر
+                    lectureItems.forEach(i => i.classList.remove('active'));
+                    
+                    // إضافة النشاط للعنصر المحدد
+                    this.classList.add('active');
+                    
+                    // تحديث الفيديو
+                    const videoUrl = this.getAttribute('data-video');
+                    const title = this.getAttribute('data-title');
+                    const desc = this.getAttribute('data-desc');
+                    
+                    // إنشاء معرف بسيط للمحاضرة
+                    if (title.includes('الأولى')) {
+                        currentLectureId = 'lecture1';
+                    } else if (title.includes('الثانية')) {
+                        currentLectureId = 'lecture2';
+                    } else if (title.includes('الثالثة')) {
+                        currentLectureId = 'lecture3';
+                    }
+                    
+                    videoPlayer.innerHTML = `
+                        <iframe width="100%" height="100%" src="${videoUrl}" 
+                        title="YouTube video player" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen></iframe>
+                    `;
+                    
+                    // تحديث العنوان والوصف
+                    currentLectureTitle.textContent = title;
+                    currentLectureDesc.textContent = desc;
+                    
+                    // تحميل الملاحظات لهذه المحاضرة
+                    if (notes[currentLectureId]) {
+                        notesTextarea.value = notes[currentLectureId];
+                    } else {
+                        notesTextarea.value = '';
+                    }
+                });
+            });
+            
+            // زر حفظ الملاحظات
+            saveNotesBtn.addEventListener('click', function() {
+                if (currentLectureId) {
+                    notes[currentLectureId] = notesTextarea.value;
+                    saveNotes();
+                    showSavedIndicator();
+                } else {
+                    alert('الرجاء اختيار محاضرة أولاً');
+                }
+            });
+            
+            // زر مسح الملاحظات
+            clearNotesBtn.addEventListener('click', function() {
+                if (confirm('هل أنت متأكد أنك تريد مسح ملاحظات هذه المحاضرة؟')) {
+                    notesTextarea.value = '';
+                    if (currentLectureId) {
+                        notes[currentLectureId] = '';
+                        saveNotes();
+                    }
+                }
+            });
+            
+            // الحفظ التلقائي عند الكتابة (اختياري)
+            let autoSaveTimeout;
+            notesTextarea.addEventListener('input', function() {
+                clearTimeout(autoSaveTimeout);
+                autoSaveTimeout = setTimeout(() => {
+                    if (currentLectureId) {
+                        notes[currentLectureId] = notesTextarea.value;
+                        saveNotes();
+                        showSavedIndicator();
+                    }
+                }, 1500);
+            });
+            
+            // التهيئة
+            loadNotes();
+            
+            // تفعيل المحاضرة الأولى افتراضيًا
+            lectureItems[0].click();
+        });
+    </script>
+</body>
+</html>
